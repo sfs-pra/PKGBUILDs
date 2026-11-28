@@ -19,7 +19,7 @@ makedepends=('gettext')
 options=('!debug' '!lto')
 _tag=gtk4-v$pkgver
 source=("EasyPaint-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('d8d568ed4365aff128e7c13bd2894c5bf5c128f647771b8ac9ec79e2bf38984c')
+sha256sums=('ea92e67b0c038d6671850f89fd75dbc5d08b467f36c5fd05b8335c1d348c722d')
 
 build() {
   make -C "$srcdir/EasyPaint-$_tag/gtk" PREFIX=/usr -j"$(nproc)"
@@ -70,9 +70,9 @@ EOF
   install -Dm644 "$srcdir/EasyPaint-$_tag/packaging/appimage/icon.png" \
     "$pkgdir/usr/share/icons/hicolor/256x256/apps/easypaint-gtk.png"
 
-  install -Dm644 "$srcdir/EasyPaint-$_tag/gtk/README.en.md" \
-    "$pkgdir/usr/share/doc/$pkgname/README.en.md"
-  install -Dm644 "$srcdir/EasyPaint-$_tag/gtk/README.ru.md" \
+  install -Dm644 "$srcdir/EasyPaint-$_tag/README.md" \
+    "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/EasyPaint-$_tag/README.ru.md" \
     "$pkgdir/usr/share/doc/$pkgname/README.ru.md"
 
   install -Dm644 "$srcdir/EasyPaint-$_tag/LICENSE" \
