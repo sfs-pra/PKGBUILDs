@@ -32,8 +32,10 @@ check() {
 package() {
   make -C "$srcdir/EasyPaint-$_tag/gtk" PREFIX=/usr DESTDIR="$pkgdir" install
 
+  # Named after the application ID, which GTK 4 gives the window as its
+  # Wayland app_id: taskbars find the icon through it.
   install -Dm644 /dev/stdin \
-    "$pkgdir/usr/share/applications/easypaint-gtk.desktop" <<'EOF'
+    "$pkgdir/usr/share/applications/org.easypaint.EasyPaintGtk.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=EasyPaint (GTK 4)
