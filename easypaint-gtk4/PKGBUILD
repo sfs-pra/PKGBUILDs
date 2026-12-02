@@ -19,7 +19,7 @@ makedepends=('gettext')
 options=('!debug' '!lto')
 _tag=gtk4-v$pkgver
 source=("EasyPaint-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ea92e67b0c038d6671850f89fd75dbc5d08b467f36c5fd05b8335c1d348c722d')
+sha256sums=('4be6262b04259e5cc0b6312f11899b3960a9f27e259472f9faadbb9ee71d422b')
 
 build() {
   make -C "$srcdir/EasyPaint-$_tag/gtk" PREFIX=/usr -j"$(nproc)"
